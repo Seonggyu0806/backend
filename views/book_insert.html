@@ -1,0 +1,28 @@
+<%- include('header', { title: '도서 정보 입력 페이지' }) %>
+    <h1>도서 정보 입력 페이지</h1>
+    <a href="/">도서목록</a>
+    <hr>
+    <form method="post" action="/insert">
+        <fieldset>
+            <legend>입력데이터</legend>
+            <table>
+                <tr><td>제목</td><td><input type="text" name="title" size="50" maxlength="100" required></td></tr>
+                <tr><td>저자</td><td><input type="text" name="author" size="30" maxlength="30" required></td></tr>
+                <tr><td>출판사</td><td><input type="text" name="publisher" size="30" maxlength="30" required></td></tr>
+                <tr><td>발행일자</td><td><input type="date" name="pub_date" required></td></tr>
+                <tr><td>쪽수</td><td><input type="number" name="tot_page" size="5" min="1" required> 페이지</td></tr>
+                <tr><td>ISBN</td><td><input type="text" name="isbn" size="15" maxlength="15" required></td></tr>
+                <tr><td>정가</td><td><input type="number" name="price" min="0" required> 원</td></tr>
+                <tr>
+                    <td>도서사진</td>
+                    <td>
+                        <input type="file" id="imageFile" accept="image/png,image/jpeg,image/gif">
+                        <input type="hidden" name="imageData" id="imageData">
+                    </td>
+                </tr>
+            </table>
+            <input type="submit" value="제출">
+        </fieldset>
+    </form>
+<%- include('imageScript') %>
+<%- include('footer') %>

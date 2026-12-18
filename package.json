@@ -1,0 +1,16 @@
+{
+  "name": "book-review-app",
+  "version": "1.0.0",
+  "description": "백엔드 기말과제 - 도서 정보와 도서 리뷰 관리 (express + mysql + ejs)",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "body-parser": "^1.20.9",
+    "dotenv": "^18.0.10",
+    "ejs": "^3.1.10",
+    "express": "^4.22.3",
+    "mysql": "^2.18.1"
+  }
+}

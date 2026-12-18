@@ -1,0 +1,26 @@
+<%- include('header', { title: '보유 도서 목록' }) %>
+    <h1>보유 도서 목록</h1>
+    <a href="/insert">도서추가</a>
+    <hr>
+    <table class="list">
+        <tr>
+            <th>삭제</th><th>수정</th><th>번호</th><th>제목</th>
+            <th>저자</th><th>출판사</th><th>발행일</th>
+            <th>평균 평점</th><th>리뷰 수</th>
+        </tr>
+        <% data.forEach(function (item) { %>
+        <tr>
+            <td><a href="/delete/<%= item.book_id %>" onclick="return confirm('도서와 리뷰가 모두 삭제됩니다. 삭제할까요?');">삭제</a></td>
+            <td><a href="/edit/<%= item.book_id %>">수정</a></td>
+            <td><%= item.book_id %></td>
+            <td><a href="/review/<%= item.book_id %>"><%= item.title %></a></td>
+            <td><%= item.author %></td>
+            <td><%= item.publisher %></td>
+            <td><%= item.pub_date %></td>
+            <%# [새 기능] 리뷰가 없으면 '-', 있으면 평균 별점 표시 %>
+            <td><%= item.avg_rating === null ? '-' : '★ ' + item.avg_rating %></td>
+            <td><%= item.review_cnt %></td>
+        </tr>
+        <% }); %>
+    </table>
+<%- include('footer') %>

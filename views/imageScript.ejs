@@ -1,0 +1,18 @@
+<%# imageScript.ejs - 사진 선택 시 파일을 base64 문자열로 바꿔 숨은 입력(imageData).
+    multer 같은 업로드 모듈 없이, 일반 폼(urlencoded)으로 사진을 서버에 보내기 위한 방법이다. %>
+<script>
+    // 파일 선택(change) 이벤트: FileReader 로 파일을 읽어 "data:image/png;base64,..." 형태로 변환
+    document.getElementById('imageFile').addEventListener('change', function () {
+        var file = this.files[0];
+        var hidden = document.getElementById('imageData');
+        if (!file) { hidden.value = ''; return; }
+        if (file.size > 5 * 1024 * 1024) {   // 서버 제한(10mb)을 넘지 않도록 5MB 까지만 허용
+            alert('사진은 5MB 이하만 올릴 수 있습니다.');
+            this.value = ''; hidden.value = '';
+            return;
+        }
+        var reader = new FileReader();
+        reader.onload = function (e) { hidden.value = e.target.result; };
+        reader.readAsDataURL(file);
+    });
+</script>
